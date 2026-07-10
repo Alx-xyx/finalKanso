@@ -1,0 +1,56 @@
+[
+    {
+        "vinculo": "home",
+        "texto": "home",
+        "title": "Home",
+        "showUser": true
+    },
+    {
+        "vinculo": "productos",
+        "texto": "productos",
+        "title": "Administracion de Productos",
+        "showUser": false
+    },
+    {
+        "vinculo": "marcas",
+        "texto": "marcas",
+        "title": "Marcas",
+        "showUser": false
+    },
+    {
+        "vinculo": "tipos",
+        "texto": "tipos",
+        "title": "Tipos",
+        "showUser": false
+    },
+    {
+        "vinculo": "product",
+        "texto": "product",
+        "title": "Product",
+        "showUser": false
+    },
+    {
+        "vinculo": "alta_producto",
+        "texto": "alta_producto",
+        "title": "Alta de productos",
+        "showUser": false
+    },
+    {
+        "vinculo": "create_product_action",
+        "texto": "create_product_action",
+        "title": "Create Product",
+        "showUser": false
+    },
+    {
+        "vinculo": "borrar_producto",
+        "texto": "borrar_producto",
+        "title": "Borrar producto",
+        "showUser": false
+    },
+    {
+        "vinculo": "editar_producto",
+        "texto": "editar_producto",
+        "title": "editar producto",
+        "showUser": false
+    }
+]

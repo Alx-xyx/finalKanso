@@ -1,0 +1,89 @@
+text
+
+# Checklist Kanso — Estado vs Consigna
+**Deadline: viernes** · Leyenda: ✅ Confirmado &nbsp;|&nbsp; ⚠️ Parcial / falta confirmar &nbsp;|&nbsp; ❌ Falta &nbsp;|&nbsp; ❓ No revisado todavía
+
+---
+
+## 🔴 PRIORIDAD 1 — Bloqueantes (sin esto no cumple mínimos obligatorios)
+
+| Ítem                                      | Estado | Detalle                                                                                                                                                                                                                                                                                                            |
+| ----------------------------------------- | ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Tabla `usuarios` en la BD                 | ❌      | No existe. Es requisito explícito (username/email, password cifrada, permisos). Ya tenés el `CREATE TABLE` armado, falta ejecutarlo.                                                                                                                                                                               |
+| Sistema de autenticación funcionando      | ⚠️      | `Autenticacion.php` y `Usuario.php` ya están escritos, pero **no integrados**: falta el guard en `admin/index.php`, falta el guard en `edit_product_action.php` y `delete_product_action.php` (solo se agregó en el de crear, hay que revisar), falta la vista de login a nivel raíz, falta manejar `?sec=logout`. |
+| Protección real de las acciones del admin | ⚠️      | `create_product_action.php` iba a llevar `Autenticacion::requireAdmin()` — confirmar que se aplicó, y replicarlo en las otras 2 actions.                                                                                                                                                                           |
+| Sección **Carrito**                       | ❌      | No existe vista, ni lógica, ni (si se decide persistir) tablas `pedidos`/`pedido_detalle`. Es una de las 7 secciones obligatorias del frontend.                                                                                                                                                                    |
+| Campo `precio` en productos               | ⚠️      | Sugerido, pero falta confirmar que ya está: columna en BD, propiedad+getter en `Producto`, y que aparece en todas las queries (`todosProductos`, `getProductById`, `insert`, `editMin`) y en `cardRender()`.                                                                                                       |
+| Código muerto peligroso: `editProduct()`  | ⚠️      | Método roto (usa columnas que no existen: `brand`, `collection`, `size`, `type`). Confirmar que se borró o aisló para que nadie lo llame por error.                                                                                                                                                                |
+
+## 🟠 PRIORIDAD 2 — Entregables obligatorios que aún no existen
+
+| Ítem                                            | Estado | Detalle                                                                                                                                                                                   |
+| ----------------------------------------------- | ------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Archivo `.sql` actualizado                      | ❌      | El dump que tenés no incluye `usuarios` ni `precio` ni las FK faltantes de `product_r_size`. Hay que regenerar el export una vez aplicados los cambios.                                   |
+| Diagrama de tablas (imagen/PDF)                 | ❌      | No armado todavía. Se puede hacer fácil con dbdiagram.io o el diseñador de phpMyAdmin una vez que la BD esté completa.                                                                    |
+| Lista de usuarios/contraseñas para el corrector | ❌      | Depende de que exista la tabla `usuarios`. Hay que documentar 1 admin + 1 cliente de prueba con contraseña en texto plano (para que el profesor pruebe), aunque en la BD estén hasheadas. |
+
+## 🟡 PRIORIDAD 3 — Secciones del Frontend (7 obligatorias)
+
+| #   | Sección                                                | Estado                                                                                                                                                              |
+| --- | ------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | Home                                                   | ✅ existe `home.php`, contenido no revisado ❓                                                                                                                        |
+| 2   | Listado total de productos (pastilla: img+desc+precio) | ⚠️ existe `products.php`, pero depende de que `precio` esté resuelto                                                                                                 |
+| 3   | Subgrupos por parámetro (colección/tipo/etc.)          | ✅ lógica lista en `CatalogoProductos::obtenerProductosPorCategoria()`, falta confirmar que la vista la usa                                                          |
+| 4   | Detalle de producto dinámico                           | ⚠️ lógica lista (`getProductoPorId`), tenía un bug de alias (`marca` vs `brand`) — confirmar fix aplicado                                                            |
+| 5   | Formulario de contacto                                 | ❓ existe `contact.php`, no revisado (¿guarda en BD o solo manda mail/simula?)                                                                                       |
+| 6   | "Datos del alumno/s"                                   | ❓ existe `us.php`, no revisado. **Requisitos puntuales a verificar:** foto de 250px de ancho, nombre, apellido, edad o fecha de nacimiento, email, redes (opcional) |
+| 7   | Carrito                                                | ❌ no existe (ver Prioridad 1)                                                                                                                                       |
+
+## 🟢 PRIORIDAD 4 — Backend / ABM
+
+| Ítem                                          | Estado                                                                                                                                             |
+| --------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| ABM de Productos (alta/baja/modificación)     | ✅ existen las 3 actions + vistas (`alta_producto.php`, `editar_producto.php`, `borrar_producto.php`)                                               |
+| ¿Hace falta ABM de Marca/Tipo/Colección/Size? | No es obligatorio si no es necesario para el funcionamiento — con Productos alcanza el mínimo de la consigna, salvo que quieras sumar puntos extra |
+
+## 🔵 PRIORIDAD 5 — Requisitos de maquetado y estilo (no revisados aún)
+
+| Ítem                                                          | Estado                                                                               |
+| ------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
+| Etiquetas semánticas (header, main, section, article, footer) | ❓ no vi ninguna vista de contenido todavía                                           |
+| Jerarquía de headings (h1→h2→h3 correcta)                     | ❓                                                                                    |
+| Refuerzo semántico en párrafos (`<strong>`, `<em>`)           | ❓                                                                                    |
+| Nav con links a todas las secciones + indicador login/logout  | ✅ ya corregido (falta wiring de login/logout real)                                   |
+| Imágenes optimizadas en peso/tamaño                           | ❓ no verificado — las imágenes de productos deberían revisarse (formato, compresión) |
+| Nomenclatura de imágenes prolija                              | ✅ parecen razonables (ej. `campus-kimochii-kokuyo.png`)                              |
+| Responsive / mobile-friendly                                  | ❓ no vi `estilos.css` todavía                                                        |
+| CSS personalizado (no solo Bootstrap default)                 | ❓ no vi `estilos.css` todavía                                                        |
+
+## ⚪ Base de datos — requisitos técnicos puntuales
+
+| Requisito                                              | Estado                                                                                            |
+| ------------------------------------------------------ | ------------------------------------------------------------------------------------------------- |
+| Tabla principal de productos                           | ✅                                                                                                 |
+| Tabla relacional (con datos propios)                   | ✅ `marca`, `collection`                                                                           |
+| Tabla pivot muchos-a-muchos                            | ✅ tenés **dos**: `product_r_type` y `product_r_size` (de sobra)                                   |
+| Tabla usuarios con permisos y password cifrada         | ❌ (ver Prioridad 1)                                                                               |
+| Mínimo 7 parámetros por producto                       | ✅ una vez agregado `precio` (name, brand, collection, descripcion, img, size(s), type(s), precio) |
+| Conexión PDO propia con clase dedicada                 | ✅ `Conexion.php`                                                                                  |
+| Queries con SELECT/INSERT/UPDATE/DELETE usando holders | ✅ todos presentes (una vez limpiado `editProduct` roto)                                           |
+| Carga dinámica de secciones vía GET a template base    | ✅ patrón `index.php?sec=` ya funciona                                                             |
+
+---
+
+## Plan sugerido para los 2 días
+
+**Hoy/mañana temprano (bloqueantes):**
+1. Ejecutar el `ALTER`/`CREATE` de `usuarios` y `precio` en la BD real
+2. Terminar de integrar auth: guard en `admin/index.php` y en las 3 actions, vista de login raíz, manejo de `logout`
+3. Armar la sección Carrito (recomendado: sesión PHP, es la opción más rápida y sigue siendo válida)
+
+**Mañana/tarde:**
+4. Revisar `contact.php`, `home.php`, `us.php`, `product.php`, `products.php` — te voy a pedir estos para chequear semántica, headings y que `us.php` cumpla los datos puntuales (foto 250px, etc.)
+5. Revisar `estilos.css` — responsive y personalización
+
+**Último día:**
+6. Regenerar el `.sql` final, armar el diagrama, escribir la lista de usuarios/contraseñas
+7. Repaso general + limpieza de código muerto (`editProduct`, cualquier `var_dump` o `echo` de debug que haya quedado)
+
+¿Arrancamos por el punto 1-2-3 (los bloqueantes), o preferís que primero revise las vistas de contenido (`home.php`, `contact.php`, `us.php`, `product.php`) para tener el panorama completo antes de tocar código?
