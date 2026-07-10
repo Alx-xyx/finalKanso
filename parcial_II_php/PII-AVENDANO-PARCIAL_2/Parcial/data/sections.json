@@ -1,0 +1,62 @@
+[
+    {
+        "vinculo": "home",
+        "texto": "home",
+        "title": "Home",
+        "showUser": true
+    },
+    {
+        "vinculo": "products",
+        "texto": "products",
+        "title": "Products",
+        "showUser": true
+    },
+    {
+        "vinculo": "contact",
+        "texto": "contact",
+        "title": "Contact",
+        "showUser": true
+    },
+    {
+        "vinculo": "us",
+        "texto": "us",
+        "title": "Us",
+        "showUser": true
+    },
+    {
+        "vinculo": "product",
+        "texto": "product",
+        "title": "Product",
+        "showUser": false
+    },
+    {
+        "vinculo": "admin",
+        "texto": "admin",
+        "title": "Admin",
+        "showUser": true
+    },
+    {
+        "vinculo": "enviado",
+        "texto": "enviado",
+        "title": "Mensaje enviado",
+        "showUser": false
+    },
+    {
+        "vinculo": "login",
+        "texto": "login",
+        "title": "Iniciar sesión",
+        "showUser": false
+    },
+    {
+        "vinculo": "logout",
+        "texto": "logout",
+        "title": "Cerrar sesión",
+        "showUser": false
+    },
+    {
+        "vinculo": "cart",
+        "texto": "cart",
+        "title": "Carrito",
+        "showUser": true
+    }
+]
