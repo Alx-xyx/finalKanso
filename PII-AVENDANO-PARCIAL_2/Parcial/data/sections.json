@@ -54,9 +54,15 @@
         "showUser": false
     },
     {
-        "vinculo": "cart",
-        "texto": "cart",
+        "vinculo": "carrito",
+        "texto": "carrito",
         "title": "Carrito",
+        "showUser": true
+    },
+    {
+        "vinculo": "alumno",
+        "texto": "alumno",
+        "title": "Datos del alumno",
         "showUser": true
     }
 ]

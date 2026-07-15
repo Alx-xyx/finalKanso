@@ -110,7 +110,7 @@ class CatalogoProductos
                 GROUP_CONCAT(DISTINCT t.type_name ORDER BY t.type_name SEPARATOR ', ') AS type, 
                 p.descripcion, 
                 p.img,
-                p.precio,
+                p.precio
             FROM productos p 
             LEFT JOIN marca m ON p.brand_id = m.marca_id 
             LEFT JOIN collection c ON p.collection_id = c.collection_id 

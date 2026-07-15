@@ -9,8 +9,8 @@
             <div class="carousel-item active">
                 <img src="./assets/main_banner.png" class="d-block w-100" alt="Foto de banner">
                 <div class="carousel-caption d-none d-md-block text-white mb-5">
-                    <h class="usTitles">Nuestros mejores productos</h1>
-                    <p class="usTexts">Traemos desde Japón una cuidada selección de <strong>artículos de papelería</strong> que combinan diseño, funcionalidad y una profunda atención al detalle</p>
+                    <h2 class="usTitles">Nuestros mejores productos</h2>
+                    <p class="usTexts">Desde <strong>cuadernos</strong> para escribir hasta <strong>gomas de borrar</strong>, tenemos muchas opciones para que tu experiencia de estudio, dibujo u ocio sean las mejores</p>
                     <a href="index.php?sec=products" class="btn btn-outline-success">Ir a productos</a>
                 </div>
             </div>
@@ -18,7 +18,7 @@
                 <img src="./assets/main_banner_two.png" class="d-block w-100" alt="...">
                 <div class="carousel-caption d-none d-md-block text-white mb-5">
                     <h2 class="usTitles">Nuestro equipo</h2>
-                    <p class="usTexts">Desde diseñadores, productores y transportistas, siempre buscamos que el buen trabajo se refleje en nuestros productos en su mayor esplendor</p>
+                    <p class="usTexts">Desde <strong>diseñadores</strong>, <strong>productores</strong> y <strong>transportistas</strong>, siempre buscamos que el buen trabajo se refleje en nuestros productos en su mayor esplendor</p>
                     <a href="index.php?sec=us" class="btn btn-outline-success">Ir a nosotros</a>
                 </div>
             </div>
@@ -26,7 +26,7 @@
                 <img src="./assets/main_banner_three.png" class="d-block w-100" alt="...">
                 <div class="carousel-caption d-none d-md-block text-white mb-5">
                     <h2 class="usTitles">¿Quieres dejar una reseña o tienes una pregunta?</h2>
-                    <p class="usTexts">Puedes contactarte con nosotros de manera directa via e-mail y te asesoraremos en lo que precises para hacer de tu experiencia una mucho mejor</p>
+                    <p class="usTexts">Puedes contactarte con nosotros de manera directa <strong>vía e-mail</strong> y te asesoraremos en lo que precises para hacer de tu experiencia una mucho mejor</p>
                     <a href="index.php?sec=contact" class="btn btn-outline-success">Ir a contacto</a>
                 </div>
             </div>
@@ -41,8 +41,5 @@
         </button>
     </div>
     <h1>Bienvenido al home</h1>
-    <p>Actualmente estas en la ruta Home!</p>
+    <p>Actualmente estás en la ruta <strong>Home</strong></p>
 </main>
-
-
-

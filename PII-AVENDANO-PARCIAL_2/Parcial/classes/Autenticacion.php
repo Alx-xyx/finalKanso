@@ -1,4 +1,5 @@
 <?php
+require_once "Usuario.php";
 class Autenticacion {
 
     public static function login(string $email, string $password): bool {
@@ -16,6 +17,11 @@ class Autenticacion {
             return true;
         }
         return false;
+    }
+
+    public static function getNombreUsuario(): ?string {
+        if (session_status() === PHP_SESSION_NONE) session_start();
+        return $_SESSION['nombre'] ?? null;
     }
 
     public static function estaLogueado(): bool {

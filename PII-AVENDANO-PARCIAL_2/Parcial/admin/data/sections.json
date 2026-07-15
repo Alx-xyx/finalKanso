@@ -52,5 +52,11 @@
         "texto": "editar_producto",
         "title": "editar producto",
         "showUser": false
+    },
+    {
+        "vinculo": "login",
+        "texto": "login",
+        "title": "Iniciar sesión",
+        "showUser": false
     }
 ]

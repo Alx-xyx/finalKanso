@@ -3,9 +3,9 @@
 -- https://www.phpmyadmin.net/
 --
 -- Servidor: 127.0.0.1
--- Tiempo de generación: 18-06-2025 a las 20:24:35
+-- Tiempo de generación: 15-07-2026 a las 07:05:16
 -- Versión del servidor: 10.4.32-MariaDB
--- Versión de PHP: 8.1.25
+-- Versión de PHP: 8.2.12
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -20,8 +20,6 @@ SET time_zone = "+00:00";
 --
 -- Base de datos: `kanso`
 --
-CREATE DATABASE IF NOT EXISTS `kanso` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
-USE `kanso`;
 
 -- --------------------------------------------------------
 
@@ -81,34 +79,35 @@ CREATE TABLE `productos` (
   `brand_id` int(11) DEFAULT NULL,
   `img` varchar(256) DEFAULT NULL,
   `collection_id` int(11) DEFAULT NULL,
-  `descripcion` text DEFAULT NULL
+  `descripcion` text DEFAULT NULL,
+  `precio` decimal(10,2) NOT NULL DEFAULT 0.00
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Volcado de datos para la tabla `productos`
 --
 
-INSERT INTO `productos` (`product_id`, `name`, `brand_id`, `img`, `collection_id`, `descripcion`) VALUES
-(1, 'Ale Campus Flat Kimochii Notebook B2 size', 1, 'assets/campus-kimochii-kokuyo.png', 1, 'Eleva tu experiencia de escritura con los libros de notas Campus Flat. Con su encuadernacion plana permite que este perfectamente plano cuando esta abierto, facilitando la escritura en cada parte del cuaderno y su papel de alta calidad, hace que el trabajo de escritura se vuelva un arte'),
-(2, 'Spiral Note BASIC Notebook', 2, 'assets/spiral-note-basic.jpg', 1, 'Su diseño minimalista con robusta union convierten a este cuaderno en un fiel compañero para la toma de apuntes. Con sus paginas perforadas para su eliminacion facil, robustas cubiertas para una proteccion constante de sus notas y encuadernacion en espiral, vuelven facil el uso de este cuaderno'),
-(3, 'Campus Twin Ring Grid Notebook', 1, 'assets/campus-twinRing-kokuyo.png', 1, 'Este cuaderno anillado con cuadricula hace que trabajos milimetricos sean faciles de realizar gracias a su lineas de rejilla gris las cuales no interfieren en la escritura y sus paginas microperdoradas para ser arrancadas del cuaderno sin dañar el mismo'),
-(4, '1960 Spiral Notebook', 2, 'assets/1960_spiral_maruman.png', 1, 'Este clasico de 1960 vuelve a estos años de manera reinventada, pero manteniendo su durabilidad, ligereza y gran diseño. Cuenta con un papel mas suave y resistente para anotaciones rapidas ademas de una encuadernacion de espiral doble para soportar el desgaste diario'),
-(5, 'Mnemosyne Ruled Ringed Notebook', 2, 'assets/mnemosyne-notebook-maruman.jpg', 1, 'Combinando el diseño elegante y la funcionalidad superior, el cuaderno Maruman Mnemosyne está diseñado para profesionales y creativos que necesitan una herramienta confiable y elegante para tomar notas y lluvias de ideas. Las páginas gobernadas y la estética minimalista aseguran que este cuaderno se vea bien y sirva como una plataforma versátil para capturar ideas.'),
-(6, 'Calme Ballpoint Pen', 3, 'assets/calme-ballpoint-pentel.jpg', 2, 'Un nuevo bolígrafo liso a base de aceite con un diseño que armoniza con la gente y su entorno. Con un toque tranquilo, agarre de cuero y acabado mate suave, Calme está hecho para la comodidad diaria y el minimalismo reflexivo. Cuenta con un agarre suavemente texturizado, una tinta a base de aceite de baja viscosidad y un diseño dicreto'),
-(7, 'Waai Frixion Erasable Ballpoint Pen Full Set', 4, 'assets/waai-frixion-pilot.jpg', 2, 'El Frixion Waai es un bolígrafo bolígrafo borrable caracterizado por sus nuevos colores de tinta que incorpora tendencias y un diseño corporal sencillo con una nueva forma redondeada. Los colores de la tinta incluyen el negro estándar y siete nuevos tonos, que suman ocho colores, bajo el concepto de modamente peculiaridad.'),
-(8, 'Uniball One Gel Set', 5, 'assets/uniball-gel-mitsubishi.jpg', 2, 'Inspirada por la sutil belleza de los dulces japoneses y las flores de temporada, la serie uni-ball Japonesa Taste Color ofrece colores de tinta tranquilizadora y suave en un formato refinado y digno de regalo. Diseñado para aquellos que aprecian la elegancia discreta en sus herramientas de escritura cotidiana.'),
-(9, 'Jetstream Lite Touch Ink Pen', 5, 'assets/jetstream-lite-mitsubishi.jpg', 2, 'El bolígrafo uni Jetstream combina el diseño elegante con tecnología de vanguardia Lite Touch Ink, ofreciendo una experiencia de escritura superior para profesionales, estudiantes y uso diario. Su flujo de tinta lisa, agarre ergonómico y su rendimiento de secado rápido lo convierten en la herramienta perfecta para una escritura precisa y cómoda.'),
-(10, 'Tradio Pulaman Fountain Pen Marker', 3, 'assets/tradio-pulaman-pentel.jpg', 2, 'Disfrute de una sensacion de escritura flexible con la forma que aprovecha al maximo el Tradio Pulaman. Con la misma presion del boligrafo, usted puede tener un trazo mas grande o mas fino gracias a su punta flexible.'),
-(11, 'Kadokeshi Plastic Eraser', 1, 'assets/kadokeshi-kokuyo.jpg', 3, 'Con 28 esquinas, este borrador asegura que no se quede sin bordes para borrar detalles finos. Fue presentado en la exposición Humble Masterpieces del Museo de Arte Moderno de 2004.'),
-(12, 'Millikeshi Plastic Eraser', 1, 'assets/millikeshi-kokuyo.jpg', 3, 'Puedes elegir un ancho de borrador del pentagrama con diferentes espesores, haciéndolo perfecto para borrar una sola línea en un cuaderno.'),
-(13, 'Sun Radar Eraser', 6, 'assets/sun-radar-seed.jpg', 3, 'La serie \'Radar\', conocida popularmente como el \'borrero en el caso azul\', presenta un nuevo \'Clear Radar\' que cuenta con una capacidad de borrado superior y transparencia.'),
-(14, 'Mono dust catch Eraser', 7, 'assets/mono-dust-tombow.jpg', 3, 'El MONO Dust Catch Eraser by Tombow está diseñado para proporcionar una experiencia de borrado limpia mediante la recolección del polvo de borrador mientras lo usas. Su fórmula especial de polímero hace que los bits de borrado se agrupen y se peguen al borrador, evitando un desastre en su papel o espacio de trabajo'),
-(15, 'Resare Extra White Eraser', 1, 'assets/resare-extra-kokuyo.jpg', 3, 'El Kokuyo Resare Extra White Eraser Premium Type se elabora a partir de una mezcla única de espuma y polímero para borrar precisa y limpia. A medida que lo usas, el polvo se acumula en grumos limpios que se pueden borrar fácilmente con los dedos.'),
-(16, 'Mono Graph Lite Mechanical Pencil', 7, 'assets/mono-lite-tombow.jpg', 4, ''),
-(17, 'Mono Graph Grip Mechanical Pencil Pale Tone', 7, 'assets/mono-grip-tombow.jpg', 4, ''),
-(18, 'MONO Graph Mechanical Pencil Clear Version', 7, 'assets/mono-clear-tombow.jpg', 4, ''),
-(19, 'MONO Work Mechanical Pencil', 7, 'assets/mono-work-tombow.jpg', 4, ''),
-(20, 'MONO graph Mechanical Pencil Mineral Color', 7, 'assets/mono-graph-tombow.jpg', 4, '');
+INSERT INTO `productos` (`product_id`, `name`, `brand_id`, `img`, `collection_id`, `descripcion`, `precio`) VALUES
+(1, 'Ale Campus Flat Kimochii Notebook B2 size', 1, 'campus-kimochii-kokuyo.png', 1, 'Eleva tu experiencia de escritura con los libros de notas Campus Flat. Con su encuadernacion plana permite que este perfectamente plano cuando esta abierto, facilitando la escritura en cada parte del cuaderno y su papel de alta calidad, hace que el trabajo de escritura se vuelva un arte', 4500.00),
+(2, 'Spiral Note BASIC Notebook', 2, 'spiral-note-basic.jpg', 1, 'Su diseño minimalista con robusta union convierten a este cuaderno en un fiel compañero para la toma de apuntes. Con sus paginas perforadas para su eliminacion facil, robustas cubiertas para una proteccion constante de sus notas y encuadernacion en espiral, vuelven facil el uso de este cuaderno', 4500.00),
+(3, 'Campus Twin Ring Grid Notebook', 1, 'campus-twinRing-kokuyo.png', 1, 'Este cuaderno anillado con cuadricula hace que trabajos milimetricos sean faciles de realizar gracias a su lineas de rejilla gris las cuales no interfieren en la escritura y sus paginas microperdoradas para ser arrancadas del cuaderno sin dañar el mismo', 4500.00),
+(4, '1960 Spiral Notebook', 2, '1960_spiral_maruman.png', 1, 'Este clasico de 1960 vuelve a estos años de manera reinventada, pero manteniendo su durabilidad, ligereza y gran diseño. Cuenta con un papel mas suave y resistente para anotaciones rapidas ademas de una encuadernacion de espiral doble para soportar el desgaste diario', 4500.00),
+(5, 'Mnemosyne Ruled Ringed Notebook', 2, 'mnemosyne-notebook-maruman.jpg', 1, 'Combinando el diseño elegante y la funcionalidad superior, el cuaderno Maruman Mnemosyne está diseñado para profesionales y creativos que necesitan una herramienta confiable y elegante para tomar notas y lluvias de ideas. Las páginas gobernadas y la estética minimalista aseguran que este cuaderno se vea bien y sirva como una plataforma versátil para capturar ideas.', 4500.00),
+(6, 'Calme Ballpoint Pen', 3, 'calme-ballpoint-pentel.jpg', 2, 'Un nuevo bolígrafo liso a base de aceite con un diseño que armoniza con la gente y su entorno. Con un toque tranquilo, agarre de cuero y acabado mate suave, Calme está hecho para la comodidad diaria y el minimalismo reflexivo. Cuenta con un agarre suavemente texturizado, una tinta a base de aceite de baja viscosidad y un diseño dicreto', 3200.00),
+(7, 'Waai Frixion Erasable Ballpoint Pen Full Set', 4, 'waai-frixion-pilot.jpg', 2, 'El Frixion Waai es un bolígrafo bolígrafo borrable caracterizado por sus nuevos colores de tinta que incorpora tendencias y un diseño corporal sencillo con una nueva forma redondeada. Los colores de la tinta incluyen el negro estándar y siete nuevos tonos, que suman ocho colores, bajo el concepto de modamente peculiaridad.', 3200.00),
+(8, 'Uniball One Gel Set', 5, 'uniball-gel-mitsubishi.jpg', 2, 'Inspirada por la sutil belleza de los dulces japoneses y las flores de temporada, la serie uni-ball Japonesa Taste Color ofrece colores de tinta tranquilizadora y suave en un formato refinado y digno de regalo. Diseñado para aquellos que aprecian la elegancia discreta en sus herramientas de escritura cotidiana.', 3200.00),
+(9, 'Jetstream Lite Touch Ink Pen', 5, 'jetstream-lite-mitsubishi.jpg', 2, 'El bolígrafo uni Jetstream combina el diseño elegante con tecnología de vanguardia Lite Touch Ink, ofreciendo una experiencia de escritura superior para profesionales, estudiantes y uso diario. Su flujo de tinta lisa, agarre ergonómico y su rendimiento de secado rápido lo convierten en la herramienta perfecta para una escritura precisa y cómoda.', 3200.00),
+(10, 'Tradio Pulaman Fountain Pen Marker', 3, 'tradio-pulaman-pentel.jpg', 2, 'Disfrute de una sensacion de escritura flexible con la forma que aprovecha al maximo el Tradio Pulaman. Con la misma presion del boligrafo, usted puede tener un trazo mas grande o mas fino gracias a su punta flexible.', 3200.00),
+(11, 'Kadokeshi Plastic Eraser', 1, 'kadokeshi-kokuyo.jpg', 3, 'Con 28 esquinas, este borrador asegura que no se quede sin bordes para borrar detalles finos. Fue presentado en la exposición Humble Masterpieces del Museo de Arte Moderno de 2004.', 1800.00),
+(12, 'Millikeshi Plastic Eraser', 1, 'millikeshi-kokuyo.jpg', 3, 'Puedes elegir un ancho de borrador del pentagrama con diferentes espesores, haciéndolo perfecto para borrar una sola línea en un cuaderno.', 1800.00),
+(13, 'Sun Radar Eraser', 6, 'sun-radar-seed.jpg', 3, 'La serie \'Radar\', conocida popularmente como el \'borrero en el caso azul\', presenta un nuevo \'Clear Radar\' que cuenta con una capacidad de borrado superior y transparencia.', 1800.00),
+(14, 'Mono dust catch Eraser', 7, 'mono-dust-tombow.jpg', 3, 'El MONO Dust Catch Eraser by Tombow está diseñado para proporcionar una experiencia de borrado limpia mediante la recolección del polvo de borrador mientras lo usas. Su fórmula especial de polímero hace que los bits de borrado se agrupen y se peguen al borrador, evitando un desastre en su papel o espacio de trabajo', 1800.00),
+(15, 'Resare Extra White Eraser', 1, 'resare-extra-kokuyo.jpg', 3, 'El Kokuyo Resare Extra White Eraser Premium Type se elabora a partir de una mezcla única de espuma y polímero para borrar precisa y limpia. A medida que lo usas, el polvo se acumula en grumos limpios que se pueden borrar fácilmente con los dedos.', 1800.00),
+(16, 'Mono Graph Lite Mechanical Pencil', 7, 'mono-lite-tombow.jpg', 4, '', 5200.00),
+(17, 'Mono Graph Grip Mechanical Pencil Pale Tone', 7, 'mono-grip-tombow.jpg', 4, '', 5200.00),
+(18, 'MONO Graph Mechanical Pencil Clear Version', 7, 'mono-clear-tombow.jpg', 4, '', 5200.00),
+(19, 'MONO Work Mechanical Pencil', 7, 'mono-work-tombow.jpg', 4, '', 5200.00),
+(20, 'MONO graph Mechanical Pencil Mineral Color', 7, 'mono-graph-tombow.jpg', 4, '', 5200.00);
 
 -- --------------------------------------------------------
 
@@ -256,6 +255,29 @@ INSERT INTO `type` (`type_id`, `type_name`) VALUES
 (7, 'Eraser'),
 (8, 'Pencil');
 
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `usuarios`
+--
+
+CREATE TABLE `usuarios` (
+  `usuario_id` int(10) UNSIGNED NOT NULL,
+  `nombre` varchar(100) NOT NULL,
+  `apellido` varchar(100) NOT NULL,
+  `email` varchar(150) NOT NULL,
+  `password` varchar(255) NOT NULL,
+  `rol` enum('cliente','admin') NOT NULL DEFAULT 'cliente'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Volcado de datos para la tabla `usuarios`
+--
+
+INSERT INTO `usuarios` (`usuario_id`, `nombre`, `apellido`, `email`, `password`, `rol`) VALUES
+(1, 'Admin', 'Kanso', 'admin@kanso.com', '$2y$10$QrAXjWEm/Was.Ls5ikTvHuCanq0L5yfhbb.pHH8/T7aml3iARQAp6', 'admin'),
+(2, 'Cliente', 'Prueba', 'cliente@kanso.com', '$2y$10$xdzILqAU7XLi8Kl0qB281e4H7DzcR9lDRbVEXJrg7r1/U7vh0COlO', 'cliente');
+
 --
 -- Índices para tablas volcadas
 --
@@ -284,7 +306,9 @@ ALTER TABLE `productos`
 -- Indices de la tabla `product_r_size`
 --
 ALTER TABLE `product_r_size`
-  ADD PRIMARY KEY (`id`);
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `product_r_size_ibfk_1` (`product_id`),
+  ADD KEY `product_r_size_ibfk_2` (`size_id`);
 
 --
 -- Indices de la tabla `product_r_type`
@@ -306,6 +330,13 @@ ALTER TABLE `size`
 --
 ALTER TABLE `type`
   ADD PRIMARY KEY (`type_id`);
+
+--
+-- Indices de la tabla `usuarios`
+--
+ALTER TABLE `usuarios`
+  ADD PRIMARY KEY (`usuario_id`),
+  ADD UNIQUE KEY `email` (`email`);
 
 --
 -- AUTO_INCREMENT de las tablas volcadas
@@ -342,6 +373,12 @@ ALTER TABLE `type`
   MODIFY `type_id` int(11) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
 
 --
+-- AUTO_INCREMENT de la tabla `usuarios`
+--
+ALTER TABLE `usuarios`
+  MODIFY `usuario_id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+
+--
 -- Restricciones para tablas volcadas
 --
 
@@ -351,6 +388,13 @@ ALTER TABLE `type`
 ALTER TABLE `productos`
   ADD CONSTRAINT `productos_ibfk_1` FOREIGN KEY (`brand_id`) REFERENCES `marca` (`marca_id`),
   ADD CONSTRAINT `productos_ibfk_4` FOREIGN KEY (`collection_id`) REFERENCES `collection` (`collection_id`);
+
+--
+-- Filtros para la tabla `product_r_size`
+--
+ALTER TABLE `product_r_size`
+  ADD CONSTRAINT `product_r_size_ibfk_1` FOREIGN KEY (`product_id`) REFERENCES `productos` (`product_id`) ON UPDATE CASCADE,
+  ADD CONSTRAINT `product_r_size_ibfk_2` FOREIGN KEY (`size_id`) REFERENCES `size` (`size_id`) ON UPDATE CASCADE;
 
 --
 -- Filtros para la tabla `product_r_type`

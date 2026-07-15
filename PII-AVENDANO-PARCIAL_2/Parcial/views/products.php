@@ -1,5 +1,5 @@
 <?php
-    require_once './classes/CatalogoProductos.php';
+require_once './classes/CatalogoProductos.php';
 
 ?>
 
@@ -10,7 +10,7 @@
                 <img src="./assets/banner_pic.png" class="d-block w-100" alt="Foto de banner">
                 <div class="carousel-caption d-flex-column d-md-block text-dark">
                     <h1 class="usTitles">Bienvenido a productos</h1>
-                    <p class="usTexts">Navega con el filtro para ver nuestros productos o visualiza todos los productos</p>
+                    <p class="usTexts">Navega con el <strong>filtro</strong> para ver nuestros productos o visualiza <strong>todos los productos</strong></p>
                 </div>
             </div>
         </div>
@@ -35,23 +35,23 @@
         </ul>
     </section>
     <?php
-    
-        $categoria = $_GET['cat'] ?? 'all';
 
-        $catalogo = new CatalogoProductos();
+    $categoria = $_GET['cat'] ?? 'all';
 
-        if ($categoria === 'all') {
-            $productos = $catalogo->obtenerTodosLosProductos();
-        } else {
-            $productos = $catalogo->obtenerProductosPorCategoria($categoria);
+    $catalogo = new CatalogoProductos();
+
+    if ($categoria === 'all') {
+        $productos = $catalogo->obtenerTodosLosProductos();
+    } else {
+        $productos = $catalogo->obtenerProductosPorCategoria($categoria);
+    }
+
+    if ($productos && is_array($productos)) {
+        foreach ($productos as $producto) {
+            $producto->cardRender();
         }
-
-        if ($productos && is_array($productos)) {
-            foreach ($productos as $producto) {
-                $producto->cardRender();
-            }
-        } else {
-            echo "<p>No hay productos para mostrar.</p>";
-        }
+    } else {
+        echo "<p>No hay productos para mostrar.</p>";
+    }
     ?>
 </main>

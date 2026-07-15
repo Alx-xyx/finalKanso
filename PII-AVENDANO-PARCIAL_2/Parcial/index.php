@@ -15,14 +15,14 @@ $menuSections = Secciones::menu_sections();
 //?Isset para analizar si mi get obtiene la section correspondiente. Si no consigue una seccion valida, la section se convierte en home
 $seccion = isset($_GET['sec']) ? $_GET['sec'] : 'home';
 
-//? Analizo si la seccion es un logout, si es asi, llamo a la funcion logout y redirijo al home
+//? Analizo si la seccion es un logout, si es, llamo a la funcion logout y lo mando al home
 if ($seccion === 'logout') {
     Autenticacion::logout();
     header("Location: index.php?sec=home");
     exit;
 }
 
-//Analizo si la seccion esta en el array de secciones validas. Si no esta, devuelvo un error 404
+//? Analizo si la seccion esta en el array de secciones validas. Si no, devuelvo un error 404
 if (!in_array($seccion, $validSections)) {
     $vista = '404';
 } else {
